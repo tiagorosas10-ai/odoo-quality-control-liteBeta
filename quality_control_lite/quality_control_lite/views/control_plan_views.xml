@@ -1,0 +1,38 @@
+<odoo>
+    <record id="control_plan_form" model="ir.ui.view">
+        <field name="name">qc.control.plan.form</field>
+        <field name="model">qc.control.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="product_id"/>
+                    </group>
+                    <field name="point_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="nominal"/>
+                            <field name="tol_minus"/>
+                            <field name="tol_plus"/>
+                            <field name="unit"/>
+                            <field name="instrument"/>
+                            <field name="sample_count" string="Samples"/>
+                            <field name="cp"/>
+                            <field name="cpk" decoration-danger="sample_count > 1 and cpk &lt; 1.33"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="control_plan_action" model="ir.actions.act_window">
+        <field name="name">Control Plans</field>
+        <field name="res_model">qc.control.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

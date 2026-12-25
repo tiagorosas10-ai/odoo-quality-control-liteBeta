@@ -1,0 +1,24 @@
+<odoo>
+    <record id="demo_product" model="product.product">
+        <field name="name">Demo Shaft 20mm</field>
+    </record>
+    <record id="demo_plan" model="qc.control.plan">
+        <field name="name">Shaft dimensional control</field>
+        <field name="product_id" ref="demo_product"/>
+    </record>
+    <record id="demo_point_diameter" model="qc.control.point">
+        <field name="plan_id" ref="demo_plan"/>
+        <field name="name">Diameter</field>
+        <field name="nominal">20.0</field>
+        <field name="tol_minus">0.05</field>
+        <field name="tol_plus">0.05</field>
+    </record>
+    <record id="demo_point_length" model="qc.control.point">
+        <field name="plan_id" ref="demo_plan"/>
+        <field name="name">Length</field>
+        <field name="nominal">150.0</field>
+        <field name="tol_minus">0.2</field>
+        <field name="tol_plus">0.2</field>
+        <field name="instrument">cmm</field>
+    </record>
+</odoo>

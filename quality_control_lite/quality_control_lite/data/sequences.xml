@@ -1,0 +1,14 @@
+<odoo noupdate="1">
+    <record id="seq_inspection" model="ir.sequence">
+        <field name="name">Inspection</field>
+        <field name="code">qc.inspection</field>
+        <field name="prefix">INS/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_nonconformity" model="ir.sequence">
+        <field name="name">Non-Conformity</field>
+        <field name="code">qc.nonconformity</field>
+        <field name="prefix">NC/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

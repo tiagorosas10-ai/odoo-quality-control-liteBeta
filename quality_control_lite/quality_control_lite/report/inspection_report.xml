@@ -1,0 +1,56 @@
+<odoo>
+    <record id="action_report_inspection" model="ir.actions.report">
+        <field name="name">Inspection Report</field>
+        <field name="model">qc.inspection</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">quality_control_lite.report_inspection</field>
+        <field name="print_report_name">'Inspection - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_qc_inspection"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_inspection">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Inspection Report <span t-field="doc.name"/></h2>
+                        <p t-if="doc.state == 'draft'"><strong>DRAFT: not validated</strong></p>
+                        <table class="table table-sm table-borderless">
+                            <tr><th>Product</th><td><span t-field="doc.product_id"/></td>
+                                <th>Control plan</th><td><span t-field="doc.plan_id.name"/></td></tr>
+                            <tr><th>Lot / Sample</th><td><span t-field="doc.lot"/></td>
+                                <th>Date</th><td><span t-field="doc.date"/></td></tr>
+                            <tr><th>Inspector</th><td><span t-field="doc.inspector_id"/></td>
+                                <th>Result</th><td><strong t-field="doc.result"/></td></tr>
+                        </table>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr><th>Characteristic</th><th class="text-end">Lower</th><th class="text-end">Upper</th>
+                                    <th class="text-end">Value</th><th>Unit</th><th>Result</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.measurement_ids" t-as="m">
+                                    <td><span t-field="m.characteristic"/></td>
+                                    <td class="text-end"><span t-field="m.lower_limit"/></td>
+                                    <td class="text-end"><span t-field="m.upper_limit"/></td>
+                                    <td class="text-end"><span t-if="m.is_measured" t-field="m.value"/></td>
+                                    <td><span t-field="m.unit"/></td>
+                                    <td><span t-field="m.result"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <t t-if="doc.nonconformity_ids">
+                            <h4>Non-conformities</h4>
+                            <div t-foreach="doc.nonconformity_ids" t-as="nc">
+                                <p><strong t-field="nc.name"/>: <span t-field="nc.severity"/>, <span t-field="nc.state"/><br/>
+                                   Root cause: <span t-field="nc.root_cause"/><br/>
+                                   Corrective action: <span t-field="nc.corrective_action"/></p>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
