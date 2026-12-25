@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_control_plan_user,control_plan.user,model_qc_control_plan,group_user,1,0,0,0
+access_control_plan_manager,control_plan.manager,model_qc_control_plan,group_manager,1,1,1,1
+access_control_point_user,control_point.user,model_qc_control_point,group_user,1,0,0,0
+access_control_point_manager,control_point.manager,model_qc_control_point,group_manager,1,1,1,1
+access_inspection_user,inspection.user,model_qc_inspection,group_user,1,1,1,0
+access_inspection_manager,inspection.manager,model_qc_inspection,group_manager,1,1,1,1
+access_measurement_user,measurement.user,model_qc_measurement,group_user,1,1,1,0
+access_measurement_manager,measurement.manager,model_qc_measurement,group_manager,1,1,1,1
+access_nonconformity_user,nonconformity.user,model_qc_nonconformity,group_user,1,1,1,0
+access_nonconformity_manager,nonconformity.manager,model_qc_nonconformity,group_manager,1,1,1,1

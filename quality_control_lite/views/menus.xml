@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="menu_root" name="Quality" sequence="95" groups="group_user"/>
+    <menuitem id="menu_inspections" parent="menu_root" action="inspection_action" sequence="10"/>
+    <menuitem id="menu_nc" parent="menu_root" action="nonconformity_action" sequence="20"/>
+    <menuitem id="menu_plans" parent="menu_root" action="control_plan_action" sequence="30"/>
+</odoo>

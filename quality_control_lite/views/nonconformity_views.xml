@@ -1,0 +1,50 @@
+<odoo>
+    <record id="nonconformity_list" model="ir.ui.view">
+        <field name="name">qc.nonconformity.list</field>
+        <field name="model">qc.nonconformity</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="severity"/>
+                <field name="responsible_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="nonconformity_form" model="ir.ui.view">
+        <field name="name">qc.nonconformity.form</field>
+        <field name="model">qc.nonconformity</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_analyse" string="Start analysis" type="object"
+                            invisible="state != 'open'"/>
+                    <button name="action_close" string="Close" type="object" class="btn-primary"
+                            invisible="state != 'analysis'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="inspection_id"/>
+                        <field name="product_id"/>
+                        <field name="severity"/>
+                        <field name="responsible_id"/>
+                    </group>
+                    <group>
+                        <field name="description" readonly="state == 'closed'"/>
+                        <field name="root_cause" readonly="state == 'closed'"/>
+                        <field name="corrective_action" readonly="state == 'closed'"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="nonconformity_action" model="ir.actions.act_window">
+        <field name="name">Non-Conformities</field>
+        <field name="res_model">qc.nonconformity</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

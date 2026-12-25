@@ -1,0 +1,20 @@
+{
+    "name": "Quality Control Lite",
+    "version": "19.0.1.0.0",
+    "category": "Manufacturing/Quality",
+    "summary": "Control plans, measurements, non-conformities and Cp/Cpk",
+    "author": "Tiago Rosas",
+    "license": "LGPL-3",
+    "depends": ["product", "mail"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "data/sequences.xml",
+        "views/control_plan_views.xml",
+        "views/inspection_views.xml",
+        "views/nonconformity_views.xml",
+        "views/menus.xml",
+    ],
+    "demo": ["demo/demo.xml"],
+    "application": True,
+}
